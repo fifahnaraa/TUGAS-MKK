@@ -1,0 +1,165 @@
+<?php 
+session_start(); 
+include '../koneksi.php';
+
+if (!isset($_SESSION['username'])) {
+  header("Location: ../login.php");
+  exit();
+}
+
+$username = $_SESSION['username'];
+$result = mysqli_query($conn, "SELECT * FROM admin WHERE username = '$username'");
+$data_admin = mysqli_fetch_assoc($result);
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resepsionis</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #9ed6faff;
+    }
+
+    .sidebar {
+      position: fixed;
+      left: -250px;
+      top: 0;
+      width: 250px;
+      height: 100%;
+      background: #3e9effff;
+      color: white;
+      transition: left 0.3s ease;
+      z-index: 1000;
+    }
+
+    .sidebar.active {
+      left: 0;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      padding: 1rem;
+      background: #1077d6ff;
+      margin: 0;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      padding: 15px 20px;
+      border-bottom: 1px solid #0762bdff;
+    }
+
+    .sidebar ul li a {
+      color: white;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sidebar ul li:hover {
+      background: #83c1ffff;
+      cursor: pointer;
+    }
+
+    .menu-toggle {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      font-size: 24px;
+      color: #4fffe8ff;
+      cursor: pointer;
+      z-index: 1100;
+    }
+
+    .content {
+      padding: 2rem;
+      margin-left: 0;
+      transition: margin-left 0.3s ease;
+    }
+
+    .sidebar.active ~ .content {
+      margin-left: 250px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 2px 10px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .welcome-box {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .profile-pic {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #3e9eff;
+    }
+
+    .profile-link {
+      text-decoration: none;
+      color: #1077d6ff;
+    }
+
+    .profile-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="menu-toggle" onclick="toggleSidebar()">
+    <i class="fas fa-bars"></i>
+  </div>
+
+  <div class="sidebar" id="sidebar">
+    <h2>Menu</h2>
+    <ul>
+      <li><a href="dashboard.php"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="../tamu/tamu.php"><i class="fas fa-users"></i> Tamu</a></li>
+      <li><a href="t_admin.php"><i class="fas fa-users"></i> Admin</a></li>
+      <li><a href="../tamu/kehadiran.php"><i class="fas fa-user-check"></i> Kehadiran</a></li>
+      <li><a href="../laporan/laporan.php"><i class="fas fa-file-alt"></i> Laporan</a></li>
+      <li><a href="index.php"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+  </div>
+
+  <div class="content">
+    <div class="card">
+      <div class="welcome-box">
+        <img src="../img/fifahnaraa.JPEG" alt="Foto Profil" class="profile-pic">
+        <div>
+          <h1>Selamat datang, 
+            <a href="profile.php" class="profile-link">
+              <?php echo isset($_SESSION['username']) ? htmlspecialchars($_SESSION['username']) : 'fifahnaraa'; ?>
+            </a>
+          <h2>SMKN 71 JAKARTA</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("active");
+    }
+  </script>
+
+</body>
+</html>
